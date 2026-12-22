@@ -1,0 +1,15 @@
+Third-party software bundled in this directory
+=============================================
+
+onnxruntime-web 1.21.0  (ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.mjs,
+                        ort-wasm-simd-threaded.wasm)
+  Copyright (c) Microsoft Corporation.
+  Licensed under the MIT License.
+
+u2netp (u2netp.onnx) — a lightweight salient-object-detection model from the
+U-2-Net project, distributed via the rembg project.
+  Copyright (c) Xuebin Qin.
+  Licensed under the Apache License 2.0.
+
+Both are redistributed here, unmodified, so the app can run image matting
+entirely on-device without calling out to a CDN.

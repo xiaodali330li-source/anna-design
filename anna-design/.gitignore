@@ -1,0 +1,5 @@
+node_modules
+dist
+bundle/assets
+*.log
+.DS_Store

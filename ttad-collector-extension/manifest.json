@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Anna 素材收藏",
+  "version": "0.5.0",
+  "description": "在网页图片上右键，一键收藏到 Anna 素材库；支持拖拽、悬停采集与区域/可视范围/整页截图。",
+  "permissions": ["contextMenus", "storage", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["collector.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.anna.partners/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["bridge.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "area-screenshot": {
+      "suggested_key": { "default": "Alt+2", "mac": "Alt+2" },
+      "description": "区域截图"
+    },
+    "visible-screenshot": {
+      "suggested_key": { "default": "Alt+3", "mac": "Alt+3" },
+      "description": "可视范围截图"
+    },
+    "full-page-screenshot": {
+      "suggested_key": { "default": "Alt+4", "mac": "Alt+4" },
+      "description": "整页截图"
+    }
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

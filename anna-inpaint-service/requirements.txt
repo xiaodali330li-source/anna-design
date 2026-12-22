@@ -1,0 +1,24 @@
+# Erase service dependencies.
+#
+# The CUDA builds of torch/torchvision are installed separately, and before this
+# file, because they must match the base image's CUDA runtime — see the
+# Dockerfile. Only their presence is asserted here.
+#
+# Bare metal instead of Docker:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+
+# simple-lama-inpainting declares torch>=1.13.1,!=2.0.1 and torchvision>=0.14.1;
+# pin them here as well so the resolution is explicit.
+torch>=2.1
+torchvision>=0.14.1
+
+# Stay inside the ranges simple-lama-inpainting declares — going outside them
+# makes pip abort with "ResolutionImpossible". In particular it wants pillow<10
+# and numpy<2, so those are deliberately left to it (numpy arrives transitively).
+pillow>=9.5,<10.0
+
+simple-lama-inpainting>=0.1.1

@@ -1,0 +1,45 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "optional_executas": [],
+  "system_prompt_addendum": "The user has the Design app open — a layered design canvas. It keeps documents (a canvas plus an ordered stack of image / shape / text layers) in the user's private storage (APS) and exports them as a flat PNG or a layered PSD. When the user wants to compose, arrange or export a design, open this app with payload {docId?} to resume a document or {new:true} to start one. The image tools on a selected image layer run on the user's device: remove its background (transparent PNG cutout), upscale it, trace it into an SVG layer, or brush-erase parts of it. Generating brand-new imagery and prompt-driven repaint are not available in this app yet — do not claim an image was generated or edited here.",
+  "user_message_prefix_template": "[Design] {user_message}",
+  "tags": ["design", "canvas", "layers", "psd", "creative", "anna-app"],
+  "ui": {
+    "form_factors": ["desktop", "mobile"],
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Design",
+        "default": true,
+        "entry": "index.html",
+        "min_size": { "w": 600, "h": 640 },
+        "default_size": { "w": 1280, "h": 860 },
+        "max_size": { "w": 1800, "h": 1200 },
+        "resizable": true,
+        "movable": true,
+        "single_instance": true,
+        "icon": "icon.svg"
+      }
+    ],
+    "browser_permissions": ["clipboard-read"],
+    "csp_overrides": {
+      "connect-src": ["'self'", "https:"],
+      "img-src": ["'self'", "data:", "blob:", "https:"],
+      "font-src": ["'self'", "data:"],
+      "style-src": ["'self'"],
+      "script-src": ["'self'", "'wasm-unsafe-eval'"]
+    },
+    "state_merge": "last_writer_wins"
+  },
+  "dev": {
+    "fixtures": ["fixtures/*.jsonl"],
+    "seed_storage": {},
+    "user_id": 1
+  }
+}

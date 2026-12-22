@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 272px;
+        margin: 0;
+        padding: 6px;
+        font:
+          13px/1.5 -apple-system,
+          "PingFang SC",
+          sans-serif;
+        color: #18181b;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      button.row:hover {
+        background: #f4f4f5;
+      }
+      .row .icon {
+        flex: none;
+        display: flex;
+        color: #52525b;
+      }
+      .row .label {
+        flex: 1;
+      }
+      .keys {
+        display: flex;
+        gap: 4px;
+      }
+      kbd {
+        min-width: 20px;
+        box-sizing: border-box;
+        padding: 2px 5px;
+        border-radius: 5px;
+        background: #f4f4f5;
+        border: 1px solid #e4e4e7;
+        font:
+          11px/1.4 -apple-system,
+          "PingFang SC",
+          sans-serif;
+        color: #71717a;
+        text-align: center;
+      }
+      .divider {
+        height: 1px;
+        margin: 4px 8px;
+        background: #e4e4e7;
+      }
+      .chevron {
+        color: #a1a1aa;
+        font-size: 15px;
+      }
+      select {
+        appearance: none;
+        padding: 3px 24px 3px 6px;
+        border: 1px solid #e4e4e7;
+        border-radius: 6px;
+        background: #fff
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2371717a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+          no-repeat right 8px center;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .panel-header {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 8px;
+      }
+      .back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #52525b;
+        cursor: pointer;
+      }
+      .back:hover {
+        background: #f4f4f5;
+      }
+      .panel-title {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      #connection {
+        padding: 2px 2px 6px;
+      }
+      #conn-dot {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #d4d4d8;
+      }
+      #conn-dot.ok {
+        background: #16a34a;
+      }
+      #conn-dot.error {
+        background: #dc2626;
+      }
+      #conn-text {
+        font-size: 12px;
+        color: #71717a;
+      }
+      #conn-text.ok {
+        color: #15803d;
+      }
+      #conn-text.error {
+        color: #b91c1c;
+      }
+      #conn-hint,
+      #status {
+        margin: 0 10px 10px;
+        font-size: 12px;
+        color: #71717a;
+      }
+      #status.ok {
+        color: #15803d;
+      }
+      #status.error {
+        color: #b91c1c;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="home">
+      <button class="row" type="button" data-kind="area">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+            <path d="M18 22V8a2 2 0 0 0-2-2H2"></path>
+          </svg>
+        </span>
+        <span class="label">区域截图</span>
+        <span class="keys"><kbd>⌥</kbd><kbd>2</kbd></span>
+      </button>
+      <button class="row" type="button" data-kind="visible">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <line x1="2" y1="9" x2="22" y2="9"></line>
+          </svg>
+        </span>
+        <span class="label">可视范围截图</span>
+        <span class="keys"><kbd>⌥</kbd><kbd>3</kbd></span>
+      </button>
+      <button class="row" type="button" data-kind="full-page">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="7" y="2" width="14" height="17" rx="2"></rect>
+            <path d="M3 6v14a2 2 0 0 0 2 2h12"></path>
+          </svg>
+        </span>
+        <span class="label">整页截图</span>
+        <span class="keys"><kbd>⌥</kbd><kbd>4</kbd></span>
+      </button>
+      <div class="divider"></div>
+      <div class="row">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="3" width="12" height="12" rx="2" stroke-dasharray="3 3"></rect>
+            <path d="M9 21l3-3 2 2 4-5"></path>
+          </svg>
+        </span>
+        <span class="label">拖拽功能</span>
+        <select id="drag-enabled" aria-label="拖拽功能开关">
+          <option value="on">启用</option>
+          <option value="off">停用</option>
+        </select>
+      </div>
+      <div class="row">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path>
+          </svg>
+        </span>
+        <span class="label">悬停功能</span>
+        <select id="hover-enabled" aria-label="悬停功能开关">
+          <option value="on">启用</option>
+          <option value="off">停用</option>
+        </select>
+      </div>
+      <div class="divider"></div>
+      <button class="row" type="button" id="open-connection">
+        <span class="icon">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+            <line x1="8" x2="16" y1="21" y2="21"></line>
+            <line x1="12" x2="12" y1="17" y2="21"></line>
+          </svg>
+        </span>
+        <span class="label">连接状态</span>
+        <span id="conn-dot" aria-hidden="true"></span>
+        <span id="conn-text" role="status">检查中…</span>
+        <span class="chevron">›</span>
+      </button>
+    </div>
+    <section id="connection" hidden>
+      <div class="panel-header">
+        <button class="back" type="button" id="back-home" aria-label="返回">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 12H5"></path>
+            <path d="M12 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <span class="panel-title">连接状态</span>
+      </div>
+      <p id="conn-hint"></p>
+      <p id="status" role="status" hidden></p>
+    </section>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

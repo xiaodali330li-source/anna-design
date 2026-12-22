@@ -1,0 +1,13 @@
+{
+  "slug": "anna-design",
+  "version": "0.1.0",
+  "name": "Design",
+  "tagline": "A layered design canvas inside Anna — generate, edit and export editable design files.",
+  "description": "Design is Anna's design workbench. Create on a layered canvas: import images, add shapes and text, and arrange them as real layers you can move, scale, rotate, reorder and toggle. Every document is a stack of layers you keep in your private Anna storage. Export a flat PNG, or a layered PSD you can keep editing in Photoshop. Remove an image's background on-device to get a transparent cutout. Built as the foundation for an AI design flow: generation, object selection and layer decomposition arrive on top of this canvas. Not included in v0: image generation and local repaint.",
+  "category": "creative",
+  "logo_file": "bundle/icon.svg",
+  "screenshots": [],
+  "homepage_url": "",
+  "support_url": "",
+  "privacy_url": ""
+}
